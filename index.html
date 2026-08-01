@@ -2,138 +2,334 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriends Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-    body {
-        margin: 0;
-        height: 100vh;
-        overflow: hidden;
-        font-family: 'Poppins', sans-serif;
-        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-    }
-
-    h1 {
-        color: #fff;
-        font-size: 3rem;
-        margin-bottom: 30px;
-        text-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-
-    .buttons {
-        position: relative;
-        height: 120px;
-    }
-
-    button {
-        padding: 15px 35px;
-        font-size: 1.2rem;
-        border: none;
-        border-radius: 30px;
-        cursor: pointer;
-        transition: 0.2s ease;
-        position: absolute;
-    }
-
-    #yes {
-        background: #ff4d6d;
-        color: white;
-        left: 0;
-    }
-
-    #no {
-        background: white;
-        color: #ff4d6d;
-        left: 140px;
-    }
-
-    .heart {
-        position: absolute;
-        font-size: 24px;
-        animation: float 6s linear infinite;
-        opacity: 0.8;
-    }
-
-    @keyframes float {
-        0% {
-            transform: translateY(100vh) scale(0.8);
-            opacity: 0;
-        }
-        50% {
-            opacity: 1;
-        }
-        100% {
-            transform: translateY(-10vh) scale(1.2);
-            opacity: 0;
-        }
-    }
-
-    .message {
-        display: none;
-        color: white;
-        font-size: 2rem;
-        line-height: 1.5;
-        text-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
+  :root{
+    --navy:#0B2447;
+    --blue:#1A5FB4;
+    --sky:#5AA9E6;
+    --pale:#EAF3FC;
+    --white:#FFFFFF;
+    --ice:#F5FAFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ice);
+    color:var(--navy);
+    font-family:'Manrope', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,.serif{ font-family:'Cormorant Garamond', serif; }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 24px 100px; position:relative; }
+ 
+  /* floating bubbles */
+  #bubbles{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .bubble{
+    position:absolute; bottom:-60px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(90,169,230,0.55), rgba(26,95,180,0.15));
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    to{ transform:translateY(-115vh) translateX(20px); opacity:0; }
+  }
+ 
+  /* HERO */
+  .hero{ text-align:center; padding:100px 0 40px; position:relative; z-index:1; }
+  .eyebrow{
+    display:inline-block; font-size:13px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--blue); background:var(--pale); padding:7px 18px; border-radius:999px;
+    font-weight:600; margin-bottom:24px;
+  }
+  .hero h1{
+    font-size:clamp(40px,8vw,74px); font-weight:600; line-height:1.05; margin:0 0 14px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--blue); }
+  .hero p{ font-size:18px; color:#4A6FA5; max-width:520px; margin:0 auto; line-height:1.55; }
+  .heart-count{
+    margin-top:38px; display:inline-flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  #heartNum{ font-family:'Cormorant Garamond', serif; font-size:44px; font-weight:600; color:var(--blue); }
+  .heart-label{ font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#6B87B3; }
+  .btn{
+    background:var(--blue); color:var(--white); border:none; font-family:'Manrope', sans-serif;
+    font-weight:600; font-size:15px; padding:13px 28px; border-radius:999px; cursor:pointer;
+    margin-top:16px; transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover{ background:var(--navy); }
+  .btn:active{ transform:scale(0.96); }
+  .btn:focus-visible{ outline:3px solid var(--sky); outline-offset:2px; }
+  .btn.ghost{ background:transparent; color:var(--blue); border:2px solid var(--blue); }
+  .btn.ghost:hover{ background:var(--pale); }
+ 
+  /* SECTION LABEL */
+  .section-label{ text-align:center; margin:80px 0 14px; position:relative; z-index:1; }
+  .section-label span{
+    font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue); font-weight:600;
+  }
+  .section-title{ text-align:center; font-size:clamp(26px,4vw,38px); font-weight:600; margin:0 0 8px; }
+  .section-sub{ text-align:center; color:#4A6FA5; max-width:480px; margin:0 auto 44px; font-size:15px; }
+ 
+  /* TIMELINE */
+  .timeline{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; position:relative; z-index:1; }
+  .year-card{
+    flex:1 1 190px; background:var(--white); border:2px solid var(--pale); border-radius:18px;
+    padding:22px 18px; cursor:pointer; transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .year-card:hover{ border-color:var(--sky); transform:translateY(-3px); }
+  .year-card.open{ border-color:var(--blue); }
+  .year-num{ font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:600; color:var(--blue); }
+  .year-tag{ font-size:12px; color:#6B87B3; margin-top:2px; }
+  .year-note{
+    max-height:0; overflow:hidden; font-size:14px; line-height:1.5; color:var(--navy);
+    transition:max-height 0.35s ease, margin-top 0.35s ease;
+  }
+  .year-card.open .year-note{ max-height:160px; margin-top:12px; }
+ 
+  /* FUTURE LIST */
+  .future-list{ display:flex; flex-direction:column; gap:12px; position:relative; z-index:1; }
+  .future-item{
+    display:flex; align-items:center; gap:14px; background:var(--white); border:2px solid var(--pale);
+    border-radius:14px; padding:16px 18px; cursor:pointer; transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .future-item:hover{ border-color:var(--sky); }
+  .future-item.checked{ border-color:var(--blue); background:var(--pale); }
+  .check-circle{
+    width:26px; height:26px; border-radius:50%; border:2px solid var(--sky); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; transition:background 0.2s ease, border-color 0.2s ease;
+  }
+  .future-item.checked .check-circle{ background:var(--blue); border-color:var(--blue); }
+  .check-circle svg{ width:14px; height:14px; opacity:0; transition:opacity 0.2s ease; }
+  .future-item.checked .check-circle svg{ opacity:1; }
+  .future-text{ font-size:15px; color:var(--navy); }
+ 
+  /* ENVELOPE / LETTER */
+  .envelope-wrap{ text-align:center; position:relative; z-index:1; }
+  .envelope{
+    width:220px; height:150px; margin:0 auto; position:relative; cursor:pointer;
+  }
+  .env-body{
+    position:absolute; inset:0; background:var(--white); border:2px solid var(--sky); border-radius:10px;
+  }
+  .env-flap{
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    clip-path:polygon(0 0, 50% 55%, 100% 0);
+    background:var(--pale); border-radius:10px 10px 0 0; transform-origin:top;
+    transition:transform 0.5s ease; z-index:2;
+  }
+  .envelope.open .env-flap{ transform:rotateX(180deg); }
+  .env-heart{
+    position:absolute; top:52%; left:50%; transform:translate(-50%,-50%); font-size:22px; color:var(--blue); z-index:1;
+  }
+  .env-hint{ margin-top:16px; font-size:13px; color:#6B87B3; letter-spacing:0.05em; }
+ 
+  .letter{
+    max-width:640px; margin:34px auto 0; background:var(--white); border:2px solid var(--pale);
+    border-radius:20px; padding:0; text-align:left; overflow:hidden;
+    max-height:0; opacity:0; transition:max-height 0.6s ease, opacity 0.5s ease, padding 0.6s ease;
+  }
+  .letter.shown{ max-height:2000px; opacity:1; padding:40px 38px; }
+  .letter p{ font-family:'Cormorant Garamond', serif; font-size:19px; line-height:1.7; margin:0 0 16px; color:var(--navy); }
+  .letter .signoff{ font-style:italic; text-align:right; color:var(--blue); font-size:20px; margin-top:24px; }
+ 
+  /* FOOTER */
+  .footer{ text-align:center; margin-top:90px; position:relative; z-index:1; }
+  .footer h2{ font-size:clamp(30px,5vw,44px); font-weight:600; margin:0 0 10px; }
+  .footer p{ color:#4A6FA5; margin:0 0 6px; font-size:15px; }
+  .footer .stamp{ font-size:13px; color:var(--blue); letter-spacing:0.08em; margin-top:20px; }
+ 
+  @media (prefers-reduced-motion: reduce){
+    .bubble{ animation:none; display:none; }
+    .letter, .env-flap, .year-note{ transition:none; }
+  }
 </style>
 </head>
-
 <body>
-
-<div id="main">
-    <h1>Will you be my Valentine? 💖</h1>
-    <div class="buttons">
-        <button id="yes">Yes ❤️</button>
-        <button id="no">No 😜</button>
+ 
+<div id="bubbles"></div>
+ 
+<div class="wrap">
+ 
+  <section class="hero">
+    
+    <h1>Happy Girlfriends
+Day,<br><em>Divya</em></h1>
+    <p> Four years of us. Same girl, same love, just more of it every year.</p>
+    <div class="heart-count">
+      <span id="heartNum">0</span>
+      <span class="heart-label">reasons I love you (tap to keep counting)</span>
+      <button class="btn ghost" id="heartBtn">Add another reason</button>
     </div>
+  </section>
+ 
+  <div class="section-label"><span>Four years</span></div>
+  <h2 class="section-title">Our timeline so far</h2>
+  <p class="section-sub">Tap a year to open it.</p>
+ 
+  <div class="timeline" id="timeline">
+    <div class="year-card" data-i="0">
+      <div class="year-num">Year 1</div>
+      <div class="year-tag">Where it started</div>
+      <div class="year-note">I love you sooo muchh</div>
+    </div>
+    <div class="year-card" data-i="1">
+      <div class="year-num">Year 2</div>
+      <div class="year-tag">Getting steady</div>
+      <div class="year-note">I love you sooo muchh</div>
+    </div>
+    <div class="year-card" data-i="2">
+      <div class="year-num">Year 3</div>
+      <div class="year-tag">Through the storms</div>
+      <div class="year-note">I love you more than anything</div>
+    </div>
+    <div class="year-card" data-i="3">
+      <div class="year-num">Year 4</div>
+      <div class="year-tag">Right now</div>
+      <div class="year-note">I will love you even in death, and you're still the only future I can picture. </div>
+    </div>
+  </div>
+ 
+  <div class="section-label"><span>What's next</span></div>
+  <h2 class="section-title">Our future, tap to promise</h2>
+  <p class="section-sub">Everything I want to build with you. Check them off as we go.</p>
+ 
+  <div class="future-list" id="futureList">
+    <div class="future-item">
+      <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L19 7"/></svg></div>
+      <div class="future-text">Picking you up from work, every single day.</div>
+    </div>
+    <div class="future-item">
+      <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L19 7"/></svg></div>
+      <div class="future-text">Cooking for you and making sure you actually eat.</div>
+    </div>
+    <div class="future-item">
+      <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L19 7"/></svg></div>
+      <div class="future-text">Our own home, built exactly the way we both want it.</div>
+    </div>
+    <div class="future-item">
+      <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L19 7"/></svg></div>
+      <div class="future-text">Little kids running around who have your smile.</div>
+    </div>
+    <div class="future-item">
+      <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L19 7"/></svg></div>
+      <div class="future-text">Growing old together, still choosing each other.</div>
+    </div>
+  </div>
+ 
+  <div class="section-label"><span>For you</span></div>
+  <h2 class="section-title">A letter, just for Divya</h2>
+  <p class="section-sub"></p>
+ 
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="env-heart">&#9825;</div>
+      <div class="env-flap"></div>
+    </div>
+    <div class="env-hint">Tap the envelope to open it</div>
+ 
+    <div class="letter" id="letter">
+      <p>My Divya,</p>
+      
+      <p>I can't imagine being with anyone else but you. You're my whole life, my wifey. I couldn't have asked for a better person to build this with. There will always be small fights along the way, but they only ever make us stronger.</p>
+      <p>You are my cutest, prettiest, most beautiful princess. I love you more than I can put into words, and I always will.</p>
+      <div class="signoff">Yours, ihu.</div>
+    </div>
+  </div>
+ 
+  <div class="footer">
+    <h2>Happy Girlfriends day, wifey.</h2>
+    <p>You are my wifey but still.</p>
+    <div class="stamp">25.07.2022 &middot; forever ongoing</div>
+  </div>
+ 
 </div>
-
-<div class="message" id="message">
-    💘 I knew you’d say YES! 💘<br><br>
-    I loveeeeeeeeee you soooo muchhhhhh babyyyyyyyyyyyy <b>You are the most beautiful princess
-         and i am misssinggggg youuu bhotttt saraaaa , i just want to be with you rn and give you a kiss on your forehead</b><br>
-     <b>I cant live without you baby</b><br><br>
-    Can’t wait to be with you❤️
-</div>
-
+ 
 <script>
-    const noBtn = document.getElementById("no");
-    const yesBtn = document.getElementById("yes");
-    const main = document.getElementById("main");
-    const message = document.getElementById("message");
-
-    function moveNoButton() {
-        const x = Math.random() * (window.innerWidth - 150);
-        const y = Math.random() * (window.innerHeight - 100);
-        noBtn.style.left = `${x}px`;
-        noBtn.style.top = `${y}px`;
+  // floating bubbles
+  (function(){
+    var container = document.getElementById('bubbles');
+    for(var i=0;i<18;i++){
+      var b = document.createElement('div');
+      b.className = 'bubble';
+      var size = 14 + Math.random()*36;
+      b.style.width = size+'px';
+      b.style.height = size+'px';
+      b.style.left = (Math.random()*100)+'%';
+      var dur = 10 + Math.random()*14;
+      b.style.animationDuration = dur+'s';
+      b.style.animationDelay = (Math.random()*dur)+'s';
+      container.appendChild(b);
     }
-
-    noBtn.addEventListener("mouseover", moveNoButton);
-    noBtn.addEventListener("click", moveNoButton);
-
-    yesBtn.addEventListener("click", () => {
-        main.style.display = "none";
-        message.style.display = "block";
+  })();
+ 
+  // heart counter
+  var heartMessages = [
+    "the way you laugh at your own jokes before you finish them",
+    "how you still text me the second something good happens to you",
+    "the way you fall asleep mid conversation and deny it every time",
+    "how you remember what I like without me ever asking",
+    "the way you make even boring errands feel like an event",
+    "how unbothered you get me when I'm spiraling over nothing",
+    "the way you say my name when you're annoyed at me",
+    "how you're somehow prettier every single year",
+    "the way you take care of everyone before yourself",
+    "how four years in, you still give me butterflies"
+  ];
+  var heartCount = 0;
+  var heartNum = document.getElementById('heartNum');
+  document.getElementById('heartBtn').addEventListener('click', function(){
+    heartCount++;
+    heartNum.textContent = heartCount;
+    if(heartCount <= heartMessages.length){
+      this.nextElementSibling ? null : null;
+    }
+  });
+ 
+  // timeline
+  document.querySelectorAll('.year-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.classList.toggle('open');
     });
-
-    // Floating hearts
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.innerHTML = "❤️";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
-        document.body.appendChild(heart);
-
-        setTimeout(() => {
-            heart.remove();
-        }, 7000);
-    }, 400);
+    card.setAttribute('tabindex','0');
+    card.setAttribute('role','button');
+    card.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); card.classList.toggle('open'); }
+    });
+  });
+ 
+  // future list
+  document.querySelectorAll('.future-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      item.classList.toggle('checked');
+    });
+    item.setAttribute('tabindex','0');
+    item.setAttribute('role','button');
+    item.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); item.classList.toggle('checked'); }
+    });
+  });
+ 
+  // envelope
+  var envelope = document.getElementById('envelope');
+  var letter = document.getElementById('letter');
+  envelope.addEventListener('click', function(){
+    envelope.classList.toggle('open');
+    letter.classList.toggle('shown');
+  });
+  envelope.setAttribute('tabindex','0');
+  envelope.setAttribute('role','button');
+  envelope.addEventListener('keydown', function(e){
+    if(e.key==='Enter' || e.key===' '){
+      e.preventDefault();
+      envelope.classList.toggle('open');
+      letter.classList.toggle('shown');
+    }
+  });
 </script>
-
+ 
 </body>
 </html>
